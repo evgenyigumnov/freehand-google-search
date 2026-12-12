@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "freehand-google-search"
+version = "0.1.0"
+description = "MCP server exposing a single 'search' tool that searches Google through an already running Chrome."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+keywords = ["mcp", "google", "search", "chrome", "devtools-protocol"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Topic :: Internet :: WWW/HTTP :: Indexing/Search",
+]
+dependencies = [
+  "playwright>=1.40",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8",
+]
+
+[project.scripts]
+google-search-mcp = "mcp_google_search.server:main"
+
+[tool.setuptools]
+packages = ["mcp_google_search"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+# Lets the suite import mcp_google_search straight from a checkout, without
+# requiring an editable install first.
+pythonpath = ["."]
+addopts = "-ra"
+markers = [
+  "live: talks to a real browser over CDP; deselected unless GOOGLE_SEARCH_LIVE=1",
+]
